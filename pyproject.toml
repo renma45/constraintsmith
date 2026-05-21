@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "constraintsmith"
+version = "0.1.0"
+description = "Natural language to Z3 SMT solver — formal constraint reasoning powered by Xiaomi MiMo"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Nadia Ervina" }]
+keywords = ["constraint-programming", "z3", "smt", "llm", "reasoning", "mimo", "xiaomi", "scheduling", "puzzle"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries",
+]
+dependencies = [
+    "openai>=1.40.0",
+    "click>=8.1.0",
+    "rich>=13.7.0",
+    "pydantic>=2.6.0",
+    "z3-solver>=4.13.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=5.0.0",
+    "ruff>=0.5.0",
+]
+
+[project.scripts]
+constraintsmith = "constraintsmith.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/renma45/constraintsmith"
+Issues = "https://github.com/renma45/constraintsmith/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/constraintsmith"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["tests/examples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
